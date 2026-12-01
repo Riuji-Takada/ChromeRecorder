@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f8f9fa;
+  --card: #ffffff;
+  --fg: #202124;
+  --muted: #5f6368;
+  --border: #dadce0;
+  --ok: #188038;
+  --warn: #b06000;
+  --error-bg: #fce8e6;
+  --error-fg: #a50e0e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #202124;
+    --card: #292a2d;
+    --fg: #e8eaed;
+    --muted: #9aa0a6;
+    --border: #3c4043;
+    --ok: #81c995;
+    --warn: #fdd663;
+    --error-bg: #3c1f1d;
+    --error-fg: #f6aea9;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  font: 14px/1.6 "Segoe UI", "Yu Gothic UI", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+main { max-width: 640px; margin: 0 auto; }
+
+h1 { font-size: 20px; margin: 0 0 16px; }
+h2 { font-size: 15px; margin: 0 0 8px; }
+
+section {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.current { margin: 0 0 8px; overflow-wrap: anywhere; }
+.note { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+button {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.options { display: grid; gap: 4px; }
+.options label { display: flex; gap: 8px; align-items: center; }
+
+.badge { font-size: 12px; }
+.badge.ok { color: var(--ok); }
+.badge.warn { color: var(--warn); }
+
+.message {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--error-bg);
+  color: var(--error-fg);
+}
