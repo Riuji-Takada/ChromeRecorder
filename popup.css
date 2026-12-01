@@ -1,0 +1,125 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #202124;
+  --muted: #5f6368;
+  --border: #dadce0;
+  --accent: #d93025;
+  --accent-fg: #ffffff;
+  --error-bg: #fce8e6;
+  --error-fg: #a50e0e;
+  --panel: #f1f3f4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #202124;
+    --fg: #e8eaed;
+    --muted: #9aa0a6;
+    --border: #3c4043;
+    --accent: #ee675c;
+    --accent-fg: #202124;
+    --error-bg: #3c1f1d;
+    --error-fg: #f6aea9;
+    --panel: #292a2d;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 340px;
+  margin: 0;
+  padding: 12px 14px 14px;
+  font: 13px/1.5 "Segoe UI", "Yu Gothic UI", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+h1 { margin: 0; font-size: 15px; }
+
+p { margin: 0 0 6px; }
+
+.label { color: var(--muted); font-size: 12px; margin: 0; }
+
+.tab-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.muted { color: var(--muted); font-size: 12px; }
+
+.check { display: flex; gap: 6px; align-items: center; margin: 8px 0; }
+
+.summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--panel);
+  font-size: 12px;
+}
+.summary dt { color: var(--muted); }
+.summary dd { margin: 0; overflow-wrap: anywhere; }
+
+button { font: inherit; cursor: pointer; }
+
+.primary {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+.primary:disabled { opacity: 0.5; cursor: default; }
+
+.link {
+  border: none;
+  background: none;
+  color: var(--muted);
+  text-decoration: underline;
+  padding: 0;
+}
+
+.status { font-size: 15px; font-weight: 600; }
+.status.recording { color: var(--accent); display: flex; align-items: center; gap: 6px; }
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink 1.2s infinite;
+}
+@keyframes blink { 50% { opacity: 0.3; } }
+
+.message {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--error-bg);
+  color: var(--error-fg);
+  font-size: 12px;
+}
+
+.result {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+.result ul { margin: 4px 0; padding-left: 18px; }
+.result li { overflow-wrap: anywhere; }
+.result .warn { color: var(--error-fg); }

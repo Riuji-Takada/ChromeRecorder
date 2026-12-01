@@ -1,0 +1,11 @@
+{
+  "name": "chrome-tab-recorder",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "icons": "node scripts/make-icons.mjs",
+    "check": "node --check service-worker.js && node --check offscreen.js && node --check popup.js && node --check options.js && node --check lib/storage.js && node --check lib/mp4-duration.js && node -e \"JSON.parse(require('fs').readFileSync('manifest.json', 'utf8'))\""
+  }
+}

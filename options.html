@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>Tab Recorder 設定</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Tab Recorder 設定</h1>
+
+    <section>
+      <h2>保存先フォルダ</h2>
+      <p class="current">現在: <strong id="dir-name"></strong> <span id="dir-permission" class="badge"></span></p>
+      <div class="buttons">
+        <button id="choose-dir" type="button">フォルダを選択</button>
+        <button id="grant-dir" type="button" hidden>書き込みを再許可</button>
+        <button id="clear-dir" type="button" hidden>解除（ダウンロードフォルダに保存）</button>
+      </div>
+      <p class="note">初回はWindowsの「ビデオ」フォルダが開きます。許可の確認で「毎回許可」を選ぶと、次回以降は確認なしで保存できます。</p>
+    </section>
+
+    <section>
+      <h2>画質</h2>
+      <div id="quality-options" class="options"></div>
+    </section>
+
+    <section>
+      <h2>マイク</h2>
+      <p class="current">状態: <strong id="mic-state"></strong></p>
+      <div class="buttons">
+        <button id="grant-mic" type="button">マイクを許可</button>
+      </div>
+      <p class="note">マイクを録音する場合は、一度ここで許可してください。録音のON/OFFは録画開始時にポップアップで選べます。</p>
+    </section>
+
+    <p id="message" class="message" hidden></p>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

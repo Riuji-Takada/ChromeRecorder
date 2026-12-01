@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>Tab Recorder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Tab Recorder</h1>
+    <button id="open-options" class="link" type="button">設定</button>
+  </header>
+
+  <section id="view-idle" hidden>
+    <p class="label">録画するタブ</p>
+    <p id="target-title" class="tab-title"></p>
+    <label class="check"><input id="use-mic" type="checkbox"> マイクの音声も録音する</label>
+    <dl class="summary">
+      <dt>保存先</dt><dd id="summary-dir"></dd>
+      <dt>画質</dt><dd id="summary-quality"></dd>
+    </dl>
+    <button id="start" class="primary" type="button">● このタブを録画</button>
+  </section>
+
+  <section id="view-starting" hidden>
+    <p class="status">録画を開始しています…</p>
+  </section>
+
+  <section id="view-recording" hidden>
+    <p class="status recording"><span class="dot"></span>録画中 <span id="elapsed">00:00:00</span></p>
+    <p id="recording-title" class="tab-title"></p>
+    <p id="recording-file" class="muted"></p>
+    <button id="stop" class="primary" type="button">■ 停止して保存</button>
+  </section>
+
+  <section id="view-finalizing" hidden>
+    <p class="status">保存しています…</p>
+  </section>
+
+  <p id="message" class="message" hidden></p>
+
+  <section id="last-result" class="result" hidden></section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

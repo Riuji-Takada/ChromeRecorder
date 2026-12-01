@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+
+# Cache data
+.cache/
+cache/
+
+# Recordings and generated files
+*.m4a
+*.mp4
+*.srt
+*.wav
+*.webm
+*.mp3
+*.zip
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*~
+
+# Local Chrome test profiles
+.chrome-profile/
+.chrome-test-profile/
+chrome-profile/
+
+# Editor and OS-specific files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Test and coverage output
+coverage/
+.nyc_output/
